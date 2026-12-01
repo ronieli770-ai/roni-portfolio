@@ -2,6 +2,21 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (Analytics + Tag Manager) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K45RPXX2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* leads: a click on WhatsApp, the phone or email anywhere on the page is counted as a lead action */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)/.test(h)) gtag('event', 'whatsapp_click', {link_text: (a.textContent || '').trim().slice(0, 40)});
+    else if (h.indexOf('tel:') === 0) gtag('event', 'phone_click');
+    else if (h.indexOf('mailto:') === 0) gtag('event', 'email_click');
+  }, true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>רוני אליהו · אתרים ודפי נחיתה לעסקים</title>
 <meta name="description" content="רוני אליהו בונה אתרי תדמית ודפי נחיתה לעסקים: עיצוב, טקסטים ובנייה במקום אחד, באתר שמביא פניות.">
@@ -2395,7 +2410,8 @@
     fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({name:name,phone:f.phone.value.trim(),business:f.business.value.trim(),goal:f.need.value+' · '+f.goal.value,source:leadSource()})})
     .then(function(r){ if(!r.ok) throw 0;
-      document.getElementById('ct-thx').textContent='תודה, '+name.split(' ')[0]+'!'; go(4); })
+      document.getElementById('ct-thx').textContent='תודה, '+name.split(' ')[0]+'!'; go(4);
+      if (window.gtag) gtag('event', 'generate_lead', {form: 'contact', need: f.need.value, goal: f.goal.value}); })
     .catch(function(){ note.innerHTML='משהו לא עבד. אפשר לכתוב לי ישירות <a href="https://wa.me/972502463500?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%95%D7%A0%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" style="color:#FA9154">בוואטסאפ</a>.'; })
     .finally(function(){ btn.disabled=false; btn.textContent='שליחת הטופס'; });
   });
