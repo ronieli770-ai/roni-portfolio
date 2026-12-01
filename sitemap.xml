@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.ronieliyahu.co.il/space/index.html</loc><priority>1.0</priority></url>
-  <url><loc>https://www.ronieliyahu.co.il/space/graphic-design.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.ronieliyahu.co.il/</loc><lastmod>2026-12-01</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.ronieliyahu.co.il/graphic-design.html</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.ronieliyahu.co.il/accessibility.html</loc><lastmod>2026-12-01</lastmod><priority>0.2</priority></url>
+  <url><loc>https://www.ronieliyahu.co.il/privacy.html</loc><lastmod>2026-12-01</lastmod><priority>0.2</priority></url>
 </urlset>
