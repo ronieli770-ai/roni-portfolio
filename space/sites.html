@@ -53,7 +53,8 @@
 <meta name="twitter:image" content="https://portfolio.ronieliyahu.co.il/assets/og-portfolio-full.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
     --bg:#1d1d20; --ink:#fff; --soft:#C9D2DE; --mute:#8C97A8;
@@ -1721,7 +1722,7 @@
       <a class="pill pill-line" href="#work">לפרוייקטים</a>
     </div>
     <p class="facts"><span class="fi">אתרי תדמית ודפי נחיתה לעסקים</span><span class="fd">   •   </span><span class="fi">עיצוב שמביא תוצאות עסקיות</span><span class="fd">   •   </span><span class="fi ai-grad">אתר שנראה מקצועי כמו העסק שלכם</span></p>
-    <div class="strip" aria-label="אתרים שבניתי"><div class="strip-track"></div></div>
+    <div class="strip" role="region" aria-label="אתרים שבניתי"><div class="strip-track"></div></div>
   </section>
 
   <div id="work">
@@ -2210,9 +2211,10 @@
   /* one hero per site; the row repeats so a single copy is wider than the screen */
   const STRIP = [['antar-fullcourse','#proj-0'],['joopy-s1','#proj-3'],['kapach-hero','#proj-2'],['noy-hero',''],['hitbox-hero','#proj-1']];
   const row = STRIP.map(([f, href]) => {
-    const inner = '<img src="assets/strip/' + f + '.jpg" alt="" decoding="async">';
-    if (!href) return '<a>' + inner + '</a>';
-    return '<a href="' + href + '"' + (href[0] !== '#' ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
+    const NAMES = {'antar-fullcourse':'AntarTrade','joopy-s1':'Incentive Solutions','kapach-hero':'Kapach Capital','noy-hero':'נוי','hitbox-hero':'היטבוקס'};
+    const inner = '<img src="assets/strip/' + f + '.webp" alt="' + (NAMES[f] || '') + '" decoding="async" width="720" height="405">';
+    if (!href) return '<a aria-hidden="true" tabindex="-1">' + inner + '</a>';
+    return '<a href="' + href + '" aria-label="לפרויקט ' + (NAMES[f] || '') + '"' + (href[0] !== '#' ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
   }).join('');
   document.querySelector('.strip-track').innerHTML = row.repeat(4);
 
