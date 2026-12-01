@@ -2,20 +2,22 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!-- Microsoft Clarity: heatmaps, scroll depth and session recordings -->
+<!-- Microsoft Clarity: heatmaps, scroll depth and session recordings (loads once the page is ready) -->
 <script>
-  (function(c,l,a,r,i,t,y){
+  (function(c,l,a,r,i){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    function go(){ var t=l.createElement(r); t.async=1; t.src="https://www.clarity.ms/tag/"+i; l.head.appendChild(t); }
+    if (l.readyState === 'complete') setTimeout(go, 1200); else c.addEventListener('load', function(){ setTimeout(go, 1200); });
   })(window, document, "clarity", "script", "zm5rb21ux1");
 </script>
 <!-- Google tag (Analytics + Tag Manager) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K45RPXX2"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  /* the Google tag itself loads once the page is ready; anything measured before that waits in dataLayer */
+  (function(){ function go(){ var t=document.createElement('script'); t.async=true; t.src='https://www.googletagmanager.com/gtm.js?id=GTM-K45RPXX2'; document.head.appendChild(t); }
+    if (document.readyState === 'complete') setTimeout(go, 1000); else addEventListener('load', function(){ setTimeout(go, 1000); }); })();
   /* leads: a click on WhatsApp, the phone or email anywhere on the page is counted as a lead action */
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
@@ -38,6 +40,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.ronieliyahu.co.il/">
 <link rel="canonical" href="https://www.ronieliyahu.co.il/">
+<link rel="preload" as="image" href="assets/strip/antar-fullcourse.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/strip/joopy-s1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/strip/kapach-hero.webp">
 <meta name="google-site-verification" content="6G0FPffiJwFqhP7aoGrj9oLS_d5sU_tp3SG20QMcIE4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"סטודיו רוני","alternateName":"רוני אליהו","url":"https://www.ronieliyahu.co.il/","image":"https://portfolio.ronieliyahu.co.il/assets/og-portfolio-full.jpg","description":"בניית אתרי תדמית ודפי נחיתה לעסקים: עיצוב, טקסטים ובנייה במקום אחד, באתר שמביא פניות.","telephone":"+972502463500","email":"ronieli770@gmail.com","address":{"@type":"PostalAddress","addressLocality":"רמת גן","addressCountry":"IL"},"areaServed":"IL","founder":{"@type":"Person","name":"רוני אליהו"},"sameAs":["https://www.instagram.com/ronieliyyahu/"],"knowsLanguage":["he","en"]}
