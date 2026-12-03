@@ -2217,7 +2217,7 @@
   const STRIP = [['antar-fullcourse','#proj-0'],['joopy-s1','#proj-3'],['kapach-hero','#proj-2'],['noy-hero',''],['hitbox-hero','#proj-1']];
   const row = STRIP.map(([f, href]) => {
     const NAMES = {'antar-fullcourse':'AntarTrade','joopy-s1':'Incentive Solutions','kapach-hero':'Kapach Capital','noy-hero':'נוי','hitbox-hero':'היטבוקס'};
-    const inner = '<img src="assets/strip/' + f + '.webp" alt="' + (NAMES[f] || '') + '" decoding="async" width="720" height="405">';
+    const inner = '<img src="assets/strip/' + f + '.webp" alt="' + (NAMES[f] || '') + '" decoding="async">';
     if (!href) return '<a aria-hidden="true" tabindex="-1">' + inner + '</a>';
     return '<a href="' + href + '" aria-label="לפרויקט ' + (NAMES[f] || '') + '"' + (href[0] !== '#' ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
   }).join('');
