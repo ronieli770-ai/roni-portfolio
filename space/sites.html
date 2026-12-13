@@ -41,7 +41,7 @@
 <meta property="og:url" content="https://www.ronieliyahu.co.il/">
 <link rel="canonical" href="https://www.ronieliyahu.co.il/">
 <link rel="preload" as="image" href="assets/logo-sm.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/strip/antar-fullcourse.webp">
+<link rel="preload" as="image" href="assets/strip/antar-home.webp">
 <link rel="preload" as="image" href="assets/strip/joopy-s1.webp">
 <meta name="google-site-verification" content="6G0FPffiJwFqhP7aoGrj9oLS_d5sU_tp3SG20QMcIE4">
 <script type="application/ld+json">
@@ -1890,7 +1890,7 @@
 
   /* ---------- projects: each one is a recording of the live page, scrolled with the cursor on it ---------- */
   const PROJECTS = [
-    { v:'antar', brand:'AntarTrade · השוואת חברות מימון לסוחרים', title:'אתר ומערכת לניהול עסקאות', url:'https://antartrade.co.il/full-course',
+    { v:'antar', brand:'AntarTrade · השוואת חברות מימון לסוחרים', title:'אתר ומערכת לניהול עסקאות', url:'https://antartrade.co.il/',
       body:'סוחר שמחפש חברת מימון מוצא עשרות חברות, תנאים שמשתנים כל הזמן וקודי הנחה בכל פינה, ולא יודע על מי לסמוך. האתר מרכז את כל החברות במקום אחד, משווה ביניהן לפי מה שבאמת חשוב ומציג לכל אחת את ההנחה העדכנית. ואחרי שהוא בחר, מערכת ניהול העסקאות עוזרת לו לתעד כל עסקה ולראות איפה הוא מרוויח ואיפה מפסיד, וכך הוא חוזר לאתר כל יום.' },
     { v:'hitbox', brand:'היטבוקס · אימוני אגרוף וכושר', title:'דף נחיתה לתוכנית אימונים', url:'https://hitbox.co.il/hitbox-lp/',
       body:'מי שמגיע לדף רוצה להתחיל, אבל יש לו תירוץ מוכן: אני לא בכושר, אין לי זמן, זה לא בשבילי. הדף עובר איתו על התירוצים אחד אחד. הוא פותח בתוכנית למתחילים מאפס, מראה ציר של 90 יום עם מה שמשתנה בכל שלב, מביא מתאמנים שהיו בדיוק במקום שלו ושם את ההתנגדויות שלו על השולחן במילים שלו. בסוף שאלון קצר נותן לו המלצה אישית, והטופס מגיע כשהוא כבר מחומם.' },
@@ -1908,12 +1908,12 @@
     if (!box) return;
     box.innerHTML = '<div class="proj-grain"></div><div class="pf-copy"><span class="pf-brand"></span><h2 class="pf-title"></h2><div class="pf-body"></div>' +
       (pr.url ? '<a class="pf-cta" target="_blank" rel="noopener" href="' + pr.url + '">למעבר לפרוייקט</a>' : '') + '</div>' +
-      '<div class="pv-screen"' + (pr.ar ? ' style="aspect-ratio:' + pr.ar + '"' : '') + '><img src="work/pv/' + pr.v + (PV_M ? '-m.webp?v=7' : '.jpg?v=6') + '" alt="" decoding="async" fetchpriority="' + (i ? 'auto' : 'high') + '"><video muted playsinline loop preload="none"></video></div>';
+      '<div class="pv-screen"' + (pr.ar ? ' style="aspect-ratio:' + pr.ar + '"' : '') + '><img src="work/pv/' + pr.v + (PV_M ? '-m.webp?v=8' : '.jpg?v=8') + '" alt="" decoding="async" fetchpriority="' + (i ? 'auto' : 'high') + '"><video muted playsinline loop preload="none"></video></div>';
     box.querySelector('.pf-brand').textContent = pr.brand;
     box.querySelector('.pf-title').textContent = pr.title;
     box.querySelector('.pf-body').textContent = pr.body;
     const v = box.querySelector('video');
-    v.dataset.src = 'work/pv/' + pr.v + (PV_M ? '-m.mp4?v=7' : '.mp4?v=6');
+    v.dataset.src = 'work/pv/' + pr.v + (PV_M ? '-m.mp4?v=8' : '.mp4?v=8');
     v.addEventListener('playing', () => v.classList.add('on'));
     pvVids.push(v);
   });
@@ -2214,9 +2214,9 @@
 
   /* hero strip: two copies of the same row, so the loop never shows a gap */
   /* one hero per site; the row repeats so a single copy is wider than the screen */
-  const STRIP = [['antar-fullcourse','#proj-0'],['joopy-s1','#proj-3'],['kapach-hero','#proj-2'],['noy-hero',''],['hitbox-hero','#proj-1']];
+  const STRIP = [['antar-home','#proj-0'],['joopy-s1','#proj-3'],['kapach-hero','#proj-2'],['noy-hero',''],['hitbox-hero','#proj-1']];
   const row = STRIP.map(([f, href]) => {
-    const NAMES = {'antar-fullcourse':'AntarTrade','joopy-s1':'Incentive Solutions','kapach-hero':'Kapach Capital','noy-hero':'נוי','hitbox-hero':'היטבוקס'};
+    const NAMES = {'antar-home':'AntarTrade','joopy-s1':'Incentive Solutions','kapach-hero':'Kapach Capital','noy-hero':'נוי','hitbox-hero':'היטבוקס'};
     const inner = '<img src="assets/strip/' + f + '.webp" alt="' + (NAMES[f] || '') + '" decoding="async">';
     if (!href) return '<a aria-hidden="true" tabindex="-1">' + inner + '</a>';
     return '<a href="' + href + '" aria-label="לפרויקט ' + (NAMES[f] || '') + '"' + (href[0] !== '#' ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
