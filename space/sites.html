@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="sg">
 <head>
 <meta charset="utf-8">
 <!-- Microsoft Clarity: heatmaps, scroll depth and session recordings (loads once the page is ready) -->
@@ -40,6 +40,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.ronieliyahu.co.il/">
 <link rel="canonical" href="https://www.ronieliyahu.co.il/">
+<link rel="preload" href="assets/fonts/singulari-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/singulari-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/logo-sm.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/strip/antar-home.webp">
 <link rel="preload" as="image" href="assets/strip/joopy-s1.webp">
@@ -1707,6 +1709,21 @@
     .ct-next .s{display:block;margin-top:6px;font-size:14px;line-height:1.3;color:rgba(255,255,255,.6)}
     .ct-next p{display:none}
   }
+  /* Site font: FB Singulari (web licence). Numbers and English stay in Roboto, typed text stays in IBM Plex */
+  @font-face{font-family:'Singulari';src:url(assets/fonts/singulari-regular.woff2) format('woff2');font-weight:100 449;size-adjust:93%;ascent-override:82%;descent-override:21%;line-gap-override:0%;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+0020-0040,U+005B-0060,U+007B-007E;}
+  @font-face{font-family:'Singulari';src:url(assets/fonts/singulari-medium.woff2) format('woff2');font-weight:450 549;size-adjust:86%;ascent-override:82%;descent-override:21%;line-gap-override:0%;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+0020-0040,U+005B-0060,U+007B-007E;}
+  @font-face{font-family:'Singulari';src:url(assets/fonts/singulari-medium.woff2) format('woff2');font-weight:550 950;size-adjust:87%;ascent-override:82%;descent-override:21%;line-gap-override:0%;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+0020-0040,U+005B-0060,U+007B-007E;}
+  html.sg body, html.sg body *:not(input):not(textarea):not(.ltr):not(.sf-ltr):not(.pc-step small,.ct-count,.n,.lbl,.hs-count,.hs-count *){font-family:'Singulari','IBM Plex Sans Hebrew',system-ui,sans-serif}
+  html.sg :is(h2,h3,.big,.af-t,.af-t span,.sf-t,.cta-t,.pf-title,.proj-head,.why-head h2,.pc-head h2,.contact h2) , html.sg :is(h2,h3,.big) *{font-weight:700!important}
+  html.sg .intro h1, html.sg .intro h1 *{font-weight:400!important}
+  html.sg :is(.kick,.sec-kick,.sf-kick){zoom:1.25}
+  html.sg .intro .big{margin-top:.12em}
+  html.sg .intro :is(h1,.big){position:relative;top:min(22px,1.53vw)}
+  @media (max-width:860px){ html.sg .intro :is(h1,.big){top:10px} }
+  html.sg :is(.pf-body,.why-card p){zoom:1.12}
+  html.sg .pf-body{font-size:16px}
+  html.sg .sf-legal .sf-ltr{font-weight:500}
+  html.sg input, html.sg textarea{font-family:'IBM Plex Sans Hebrew',system-ui,sans-serif!important}
 </style>
 </head>
 <body>
