@@ -1282,12 +1282,12 @@
   .fab-me{display:block;width:72px;height:72px;max-width:none;padding:0;background:none;box-shadow:none;border-radius:50%;perspective:400px;overflow:visible}
   .fab-me .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.7,0,.2,1)}
   .fab-me img,.fab-me .bk{position:absolute;inset:0;width:72px;height:72px;border-radius:50%;backface-visibility:hidden;box-shadow:0 0 0 3px #25D366,0 12px 28px -10px rgba(0,0,0,.6)}
-  .fab-me img{object-fit:cover;background:#fff;border:0}
-  .fab-me .bk{background:#25D366;display:grid;place-items:center;transform:rotateY(180deg)}
+  .fab-me img{object-fit:cover;background:#fff;border:0;transform:rotateY(180deg)}
+  .fab-me .bk{background:#25D366;display:grid;place-items:center}
   .fab-me .bk svg{width:34px;height:34px;fill:#fff}
   .fab-me{position:relative}
   .fab-me span,.fab-me:hover span{opacity:1;padding:0;transition:none}
-  .fab-me:hover{max-width:none}.fab-me:hover .in{transform:rotateY(180deg)}
+  .fab-me:hover{max-width:none}.fab-me:hover .in,.fab-me:focus-visible .in{transform:rotateY(180deg)}
   @media (max-width:900px){ .fab-me,.fab-me img,.fab-me .bk{width:60px;height:60px} .fab-me:hover{max-width:none} }
   @media (hover:none){ .fab-me:hover .in{transform:none} }
 
@@ -1601,12 +1601,10 @@
     .contact form .ct-btns{gap:12px;margin-top:14px}
     .contact form .ct-btns .ct-back-btn{padding:0 24px}
   }
-  /* whatsapp button, every screen: a soft green ring keeps rippling out of it, and every few seconds the coin turns
-     by itself to show the whatsapp side and turns back (the hover turn on a computer still works) */
+  /* whatsapp button, every screen: the whatsapp mark is the resting side, hover turns the coin to Roni's photo;
+     a soft green ring keeps rippling out of it */
   .fab-me::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:fm-ring 2.8s cubic-bezier(.2,.7,.3,1) infinite}
   @keyframes fm-ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
-  .fab-me:not(:hover) .in{animation:fm-flip 9s cubic-bezier(.7,0,.2,1) 3s infinite}
-  @keyframes fm-flip{0%,62%{transform:none}70%,90%{transform:rotateY(180deg)}98%,100%{transform:none}}
   @media (prefers-reduced-motion:reduce){ .fab-me::after,.fab-me .in{animation:none!important} }
   /* logo on a phone: big while the hero is on screen, and it settles to the small header size once you scroll */
   @media (max-width:860px){ html:not(.hd-sc) .intro .site-logo{width:110px;top:16px} }
@@ -2315,7 +2313,7 @@
       ring.classList.add('on');
     }, {passive:true});
     document.addEventListener('mouseleave', () => ring.classList.remove('on'));
-    addEventListener('mouseover', e => ring.classList.toggle('hot', !!e.target.closest('a,button,[data-clip],[data-img],.tile,.pf-dots,.gd-stage img,.as-stage.ball .as-tile')));   // the whole dot row counts, so the ring stays small between the dots
+    addEventListener('mouseover', e => ring.classList.toggle('hot', !e.target.closest('.fab-me') && !!e.target.closest('a,button,[data-clip],[data-img],.tile,.pf-dots,.gd-stage img,.as-stage.ball .as-tile')));   // the whole dot row counts, so the ring stays small between the dots
     (function tick(){
       cx += (tx - cx) * .22; cy += (ty - cy) * .22;
       ring.style.transform = `translate(${cx}px,${cy}px)`;
