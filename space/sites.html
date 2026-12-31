@@ -3290,5 +3290,18 @@ html.sg .intro .strip{margin-top:-14px!important}
 html.sg .intro .st{bottom:36px}
 }
 </style>
+<style id="phone-cards-heads">
+/* phones: the project card glow spreads as soft diagonal patches, and headings with handwriting get more line height */
+@media (max-width:860px){
+  html.sg.sg .proj-box.pv{background:
+    radial-gradient(circle 250px at 100% 100%,rgba(222,78,36,1) 0%,rgba(201,67,31,.66) 36%,rgba(160,50,22,.2) 72%,transparent 100%),
+    radial-gradient(circle 230px at 46% calc(100% - 120px),rgba(168,52,23,.62) 0%,rgba(130,40,17,.3) 50%,transparent 100%),
+    radial-gradient(circle 240px at -4% calc(100% - 330px),rgba(178,56,25,.62) 0%,rgba(122,37,16,.28) 50%,transparent 100%),
+    #080605}
+  html.sg.sg :is(h1,h2,h3):has(.hand):not(.bax *),html.sg.sg #why h2{line-height:44px!important}
+  html.sg.sg .about h2:has(.hand){line-height:50px!important}
+  html.sg.sg footer.sf{margin-top:-1px} /* closes a sub-pixel seam above the footer */
+}
+</style>
 </body>
 </html>
