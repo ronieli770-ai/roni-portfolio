@@ -3136,19 +3136,19 @@ I.insertAdjacentHTML('beforeend','<a class="st st1" href="#about" aria-label="נ
 </dialog>
 <script>
 (() => {
-  const xp = document.getElementById('xp'), KEY = 'xp-seen', DAYS = 30, demo = /_exit-popup/.test(location.pathname);
+  const xp = document.getElementById('xp'), KEY = 'xp-seen', DAYS = 30, demo = /_exit-popup/.test(location.pathname) || /[?&]popup\b/.test(location.search);
   if (!xp.showModal || !matchMedia('(min-width:861px) and (hover:hover) and (pointer:fine)').matches) return;
   /* whoever came from instagram already knows the profile */
   if (!demo && /instagram|(^|[?&])utm_source=ig\b/i.test(document.referrer + ' ' + location.search)) return;
   const seen = () => { try { return Date.now() - (+localStorage.getItem(KEY) || 0) < DAYS * 864e5; } catch (e) { return false; } };
   if (!demo && seen()) return;
-  const born = Date.now(), wait = demo ? 2000 : 12000;
+  const born = Date.now(), wait = demo ? 2000 : 4000;
   let done = false, busy = false;
   /* somebody who already started the form, called or wrote is never interrupted */
   document.addEventListener('click', e => { if (e.target.closest('#contact .ct-answers button, a[href^="tel:"], a[href*="wa.me"], a[href*="whatsapp"], a[href="/wa"]')) busy = true; }, true);
   document.addEventListener('focusin', e => { if (e.target.closest('#contact input, #contact textarea')) busy = true; });
   const load = () => xp.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
-  setTimeout(load, wait - 1500);   // the pictures wait until the page itself is long done
+  setTimeout(load, wait - 1000);   // the pictures wait until the page itself is long done
   const covered = () => { if (document.querySelector('dialog[open]')) return true; const lb = document.getElementById('lb'), hm = document.getElementById('hm'); return (lb && lb.classList.contains('on')) || (hm && getComputedStyle(hm).visibility === 'visible'); };
   function open(){
     done = !demo; load();
@@ -3161,7 +3161,11 @@ I.insertAdjacentHTML('beforeend','<a class="st st1" href="#about" aria-label="נ
     xp.classList.remove('on'); if (window.lenis) lenis.start();
     setTimeout(() => xp.close(), 450);
   }
-  document.documentElement.addEventListener('mouseleave', e => { if (e.clientY <= 0 && !done && !busy && !xp.open && Date.now() - born > wait && !covered()) open(); });
+  /* leaving through the top: a fast flick can report a point well inside the page, so the direction counts too, not only y <= 0 */
+  let ly = 0, upAt = 0;
+  document.addEventListener('mousemove', e => { if (e.clientY < ly) upAt = Date.now(); else if (e.clientY > ly) upAt = 0; ly = e.clientY; }, {passive: true});
+  const viaTop = e => e.clientY <= 0 || (Date.now() - upAt < 400 && e.clientY < innerHeight / 2 && e.clientX > 2 && e.clientX < innerWidth - 2);
+  document.documentElement.addEventListener('mouseleave', e => { if (viaTop(e) && !done && !busy && !xp.open && Date.now() - born > wait && !covered()) open(); });
   xp.addEventListener('cancel', e => { e.preventDefault(); close(); });
   xp.addEventListener('click', e => { if (e.target === xp || e.target.closest('.xp-x, a')) close(); });
   if (demo && /[?&]open/.test(location.search)) addEventListener('load', () => setTimeout(open, 900));
