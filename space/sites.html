@@ -1695,7 +1695,7 @@
   @media (min-width:861px){ .ct-step[data-s="3"]{top:min(140px,9.72vw);gap:min(28px,1.94vw)} }
   /* small laptops and tablets: the fields keep their height while the section shrinks, so the section holds a floor */
   @media (min-width:861px) and (max-width:1200px){ .contact{min-height:900px} .ct-direct,.contact .ct-direct .pill{font-size:16px} }
-  @media (max-width:860px){ .ct-direct{flex-direction:column;gap:14px;width:100%;font-size:18px} .ct-direct > div{width:100%;gap:10px} .ct-step[data-s="1"] .ct-direct{margin-bottom:32px} .ct-step[data-s="3"] .ct-direct{margin-top:16px} .contact .ct-direct .pill{flex:1;padding:0 10px;font-size:16px} }
+  @media (max-width:860px){ .ct-direct{flex-direction:column;gap:14px;width:100%;font-size:18px} .ct-direct > div{width:100%;gap:10px} .ct-step .ct-direct{margin-top:16px} .contact .ct-direct .pill{flex:1;padding:0 10px;font-size:16px} }
   @keyframes ctIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   /* phone footer (13.11, her option 5): the question with a small button, the menu and the contact icons centred,
      a thin line, the small print centred, and the logo small at the very end like a signature */
@@ -2050,15 +2050,15 @@ let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw||innerWidth>8
   <section id="contact" class="contact">
     <div class="ct-bar"><i id="ct-fill" style="width:0"></i></div><span class="ct-count" id="ct-count">0/3</span>
     <div class="ct-step on" data-s="1">
-      <div class="ct-direct"><span>אפשר גם בלי הטופס:</span><div>
-        <a class="pill pill-line" href="tel:0502463500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8c.5 0 1 .3 1.2.8l1.5 3.6c.2.5.1 1.1-.3 1.5L7.6 10a12.4 12.4 0 0 0 6.4 6.4l1.3-1.4c.4-.4 1-.5 1.5-.3l3.6 1.5c.5.2.8.7.8 1.2v2.7c0 1.2-1 2.2-2.2 2.1C10.4 21.6 2.4 13.6 1.8 5c-.1-1.2.9-2.2 2.1-2.2h2.7z"/></svg>התקשרו אליי</a>
-        <a class="pill pill-line" href="https://wa.me/972502463500?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%95%D7%A0%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><svg class="ic-wa" viewBox="0 0 17 17" aria-hidden="true"><path d="M14.5226 2.47354C13.7393 1.68653 12.8064 1.06251 11.7783 0.637852C10.7501 0.21319 9.64736 -0.00362368 8.53417 4.58107e-05C3.86985 4.58107e-05 0.0683418 3.78254 0.0683418 8.42352C0.0683418 9.91102 0.461307 11.356 1.19598 12.631L0 17L4.48492 15.827C5.72362 16.4985 7.11608 16.8555 8.53417 16.8555C13.1985 16.8555 17 13.073 17 8.43202C17 6.17953 16.1201 4.06303 14.5226 2.47354ZM8.53417 15.4275C7.26985 15.4275 6.03116 15.0875 4.94623 14.45L4.68995 14.297L2.02462 14.994L2.73367 12.41L2.56281 12.1465C1.86022 11.0305 1.48722 9.7404 1.48643 8.42352C1.48643 4.56453 4.64724 1.41954 8.52563 1.41954C10.405 1.41954 12.1734 2.15054 13.4975 3.47654C14.1532 4.12582 14.6729 4.89819 15.0263 5.74886C15.3797 6.59953 15.5599 7.51155 15.5563 8.43202C15.5734 12.291 12.4126 15.4275 8.53417 15.4275ZM12.3955 10.1915C12.1819 10.0895 11.1397 9.57952 10.9518 9.50302C10.7553 9.43502 10.6186 9.40102 10.4734 9.60502C10.3281 9.81752 9.92663 10.2935 9.80703 10.4295C9.68744 10.574 9.5593 10.591 9.34573 10.4805C9.13216 10.3785 8.44874 10.149 7.64573 9.43502C7.01357 8.87402 6.59497 8.18552 6.46683 7.97303C6.34724 7.76053 6.44975 7.65003 6.5608 7.53953C6.65477 7.44603 6.77437 7.29303 6.87688 7.17403C6.9794 7.05503 7.02211 6.96153 7.09045 6.82553C7.15879 6.68103 7.12462 6.56203 7.07337 6.46003C7.02211 6.35803 6.59497 5.32103 6.42412 4.89603C6.25327 4.48803 6.07387 4.53903 5.94573 4.53053H5.53568C5.39045 4.53053 5.16834 4.58153 4.97186 4.79403C4.78392 5.00653 4.23719 5.51653 4.23719 6.55353C4.23719 7.59053 4.99749 8.59352 5.1 8.72952C5.20251 8.87402 6.59497 10.999 8.71357 11.9085C9.21759 12.1295 9.61055 12.257 9.91809 12.3505C10.4221 12.512 10.8834 12.4865 11.2508 12.4355C11.6608 12.376 12.5065 11.9255 12.6774 11.4325C12.8568 10.9395 12.8568 10.523 12.797 10.4295C12.7372 10.336 12.609 10.2935 12.3955 10.1915Z"/></svg>כתבו בוואטסאפ</a>
-      </div></div>
       <div class="sec-t"><span class="sec-kick">בואו נדבר</span><h2 class="grad">עם מה אתם צריכים <span class="hand">עזרה?</span></h2></div>
       <div class="ct-answers" data-k="need">
         <button type="button" class="pill pill-line" data-a="עיצוב מחדש של האתר">עיצוב מחדש של האתר</button>
         <button type="button" class="pill pill-line" data-a="בניית אתר חדש">בניית אתר חדש</button>
       </div>
+      <div class="ct-direct"><span>אפשר גם בלי הטופס:</span><div>
+        <a class="pill pill-line" href="tel:0502463500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8c.5 0 1 .3 1.2.8l1.5 3.6c.2.5.1 1.1-.3 1.5L7.6 10a12.4 12.4 0 0 0 6.4 6.4l1.3-1.4c.4-.4 1-.5 1.5-.3l3.6 1.5c.5.2.8.7.8 1.2v2.7c0 1.2-1 2.2-2.2 2.1C10.4 21.6 2.4 13.6 1.8 5c-.1-1.2.9-2.2 2.1-2.2h2.7z"/></svg>התקשרו אליי</a>
+        <a class="pill pill-line" href="https://wa.me/972502463500?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%95%D7%A0%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><svg class="ic-wa" viewBox="0 0 17 17" aria-hidden="true"><path d="M14.5226 2.47354C13.7393 1.68653 12.8064 1.06251 11.7783 0.637852C10.7501 0.21319 9.64736 -0.00362368 8.53417 4.58107e-05C3.86985 4.58107e-05 0.0683418 3.78254 0.0683418 8.42352C0.0683418 9.91102 0.461307 11.356 1.19598 12.631L0 17L4.48492 15.827C5.72362 16.4985 7.11608 16.8555 8.53417 16.8555C13.1985 16.8555 17 13.073 17 8.43202C17 6.17953 16.1201 4.06303 14.5226 2.47354ZM8.53417 15.4275C7.26985 15.4275 6.03116 15.0875 4.94623 14.45L4.68995 14.297L2.02462 14.994L2.73367 12.41L2.56281 12.1465C1.86022 11.0305 1.48722 9.7404 1.48643 8.42352C1.48643 4.56453 4.64724 1.41954 8.52563 1.41954C10.405 1.41954 12.1734 2.15054 13.4975 3.47654C14.1532 4.12582 14.6729 4.89819 15.0263 5.74886C15.3797 6.59953 15.5599 7.51155 15.5563 8.43202C15.5734 12.291 12.4126 15.4275 8.53417 15.4275ZM12.3955 10.1915C12.1819 10.0895 11.1397 9.57952 10.9518 9.50302C10.7553 9.43502 10.6186 9.40102 10.4734 9.60502C10.3281 9.81752 9.92663 10.2935 9.80703 10.4295C9.68744 10.574 9.5593 10.591 9.34573 10.4805C9.13216 10.3785 8.44874 10.149 7.64573 9.43502C7.01357 8.87402 6.59497 8.18552 6.46683 7.97303C6.34724 7.76053 6.44975 7.65003 6.5608 7.53953C6.65477 7.44603 6.77437 7.29303 6.87688 7.17403C6.9794 7.05503 7.02211 6.96153 7.09045 6.82553C7.15879 6.68103 7.12462 6.56203 7.07337 6.46003C7.02211 6.35803 6.59497 5.32103 6.42412 4.89603C6.25327 4.48803 6.07387 4.53903 5.94573 4.53053H5.53568C5.39045 4.53053 5.16834 4.58153 4.97186 4.79403C4.78392 5.00653 4.23719 5.51653 4.23719 6.55353C4.23719 7.59053 4.99749 8.59352 5.1 8.72952C5.20251 8.87402 6.59497 10.999 8.71357 11.9085C9.21759 12.1295 9.61055 12.257 9.91809 12.3505C10.4221 12.512 10.8834 12.4865 11.2508 12.4355C11.6608 12.376 12.5065 11.9255 12.6774 11.4325C12.8568 10.9395 12.8568 10.523 12.797 10.4295C12.7372 10.336 12.609 10.2935 12.3955 10.1915Z"/></svg>כתבו בוואטסאפ</a>
+      </div></div>
     </div>
     <div class="ct-step" data-s="2">
       <div class="sec-t"><span class="sec-kick">בואו נדבר</span><h2 class="grad">מה המטרה <span class="hand" style="margin-inline-end:.16em">העיקרית</span> שלכם?</h2></div>
@@ -3267,11 +3267,12 @@ html.sg .pr .on h3,html.sg .pr .on button:hover h3{opacity:1}
 html.sg #process.pr{z-index:5;box-shadow:0 -30px 80px rgba(0,0,0,.35)}
 @media(max-width:860px){
  .pr{border-radius:28px;height:calc(100vh + var(--n)*36vh)}
- .pr-in{padding:max(88px,calc(50svh - 240px)) 20px 0;grid-template-columns:minmax(0,1fr);row-gap:28px}
- .pr-head{gap:8px}.pr button{gap:12px;padding:6px 0}html.sg .pr h3{font-size:var(--t3)!important}
+ .pr-in{padding:clamp(84px,12svh,112px) 20px 0;grid-template-columns:minmax(0,1fr);row-gap:18px}
+ .pr-head{gap:8px}.pr button{gap:12px;padding:10px 0}.pr li+li{border-top:1px solid rgba(29,20,16,.16)}.pr .on p{min-height:calc(8em + 18px);padding:0 0 14px}html.sg .pr h3{font-size:var(--t3)!important}
  .pr-x p{max-width:none;padding-right:0}
- .pr ol{grid-area:2/1}.pr-n{justify-self:end;width:60px;height:62px;margin-bottom:6px}.pr-n svg{right:auto;left:0}
+ .pr ol{grid-area:2/1}.pr-n{grid-area:3/1;align-self:start;height:clamp(56px,calc(100svh - 664px),170px);margin:6px 0 0}
 }
+@media(max-width:860px) and (max-height:730px){.pr-in{padding-top:76px;row-gap:10px}.pr button{padding:6px 0}.pr .on p{min-height:8em;padding-bottom:8px}.pr-n{margin:0}}
 @media(prefers-reduced-motion:reduce){.pr *{transition:none!important}}
 </style>
 <script>(function(){
