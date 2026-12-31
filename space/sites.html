@@ -44,7 +44,7 @@
 <link rel="preload" href="assets/fonts/singulari-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/logo-sm.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/strip/antar-home.webp">
-<link rel="preload" as="image" href="assets/strip/joopy-s1.webp">
+<link rel="preload" as="image" href="assets/strip/montagna-hero.webp">
 <meta name="google-site-verification" content="6G0FPffiJwFqhP7aoGrj9oLS_d5sU_tp3SG20QMcIE4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"סטודיו רוני","alternateName":"רוני אליהו","url":"https://www.ronieliyahu.co.il/","image":"https://www.ronieliyahu.co.il/assets/og-sites-hero.jpg","description":"בניית אתרי תדמית ודפי נחיתה לעסקים: עיצוב, טקסטים ובנייה במקום אחד, באתר שמביא פניות.","telephone":"+972502463500","email":"ronieli770@gmail.com","address":{"@type":"PostalAddress","addressLocality":"רמת גן","addressCountry":"IL"},"areaServed":"IL","founder":{"@type":"Person","name":"רוני אליהו"},"sameAs":["https://www.instagram.com/ronieliyyahu/"],"knowsLanguage":["he","en"]}
@@ -1763,6 +1763,12 @@
     <section class="proj-section" data-proj="3" id="proj-3">
       <div class="proj-box pv"></div>
     </section>
+    <section class="proj-section" data-proj="4" id="proj-4">
+      <div class="proj-box pv"></div>
+    </section>
+    <section class="proj-section" data-proj="5" id="proj-5">
+      <div class="proj-box pv"></div>
+    </section>
   </div>
 
   <section class="why" id="why">
@@ -1911,6 +1917,10 @@
   const PROJECTS = [
     { v:'antar', brand:'AntarTrade · השוואת חברות מימון לסוחרים', title:'אתר ומערכת לניהול עסקאות', url:'https://antartrade.co.il/',
       body:'סוחר שמחפש חברת מימון מוצא עשרות חברות, תנאים שמשתנים כל הזמן וקודי הנחה בכל פינה, ולא יודע על מי לסמוך. האתר מרכז את כל החברות במקום אחד, משווה ביניהן לפי מה שבאמת חשוב ומציג לכל אחת את ההנחה העדכנית. ואחרי שהוא בחר, מערכת ניהול העסקאות עוזרת לו לתעד כל עסקה ולראות איפה הוא מרוויח ואיפה מפסיד, וכך הוא חוזר לאתר כל יום.' },
+    { v:'alef', brand:'א׳ בפיננסים · משכנתאות ואשראי', title:'פורטל עם 26 כלים פיננסיים', url:'https://alef-finance.vercel.app/',
+      body:'מי שעומד לחתום על משכנתא או הלוואה מקבל הצעה מהבנק, ולא יודע אם היא טובה. הפורטל נותן לו לבדוק את זה לבד, לפי נתונים רשמיים, בחינם ובלי הרשמה: הוא מקליד את הריבית שקיבל ורואה מיד איפה היא מול הממוצע. לכל נושא יש חפץ מוכר, בית, ארנק או מפתח, כדי שגם מי שנלחץ ממספרים ימצא את מה שהוא צריך. וכשמתגלה פער, הייעוץ נמצא צעד אחד משם.' },
+    { v:'montagna', brand:'Montagna · אתר קונספט', title:'אתר לחברת מסעות נהיגה באירופה', url:'',
+      body:'מסע נהיגה באירופה קונים בגלל התחושה, ורשימה של תאריכים ומחירים לא מעבירה אותה. בקונספט הזה הגלילה היא הנסיעה: הצוקים נפתחים, השיירה יוצאת לדרך בין ההרים, והגולש בוחר מסלול, רכב או אופנוע, ומגיע למלון שבו הוא ישן בסוף היום. עד שהוא מגיע לפרטים הוא כבר רואה את עצמו שם, ואז קל לו להשאיר פרטים.' },
     { v:'hitbox', brand:'היטבוקס · אימוני אגרוף וכושר', title:'דף נחיתה לתוכנית אימונים', url:'https://hitbox.co.il/hitbox-lp/',
       body:'מי שמגיע לדף רוצה להתחיל, אבל יש לו תירוץ מוכן: אני לא בכושר, אין לי זמן, זה לא בשבילי. הדף עובר איתו על התירוצים אחד אחד. הוא פותח בתוכנית למתחילים מאפס, מראה ציר של 90 יום עם מה שמשתנה בכל שלב, מביא מתאמנים שהיו בדיוק במקום שלו ושם את ההתנגדויות שלו על השולחן במילים שלו. בסוף שאלון קצר נותן לו המלצה אישית, והטופס מגיע כשהוא כבר מחומם.' },
     { v:'kapach', brand:'Kapach Capital · השקעות נדל"ן בדובאי', title:'אתר תדמית לחברת השקעות', url:'https://kapach-capital.co.il/',
@@ -2233,9 +2243,9 @@
 
   /* hero strip: two copies of the same row, so the loop never shows a gap */
   /* one hero per site; the row repeats so a single copy is wider than the screen */
-  const STRIP = [['antar-home','#proj-0'],['joopy-s1','#proj-3'],['kapach-hero','#proj-2'],['noy-hero',''],['hitbox-hero','#proj-1']];
+  const STRIP = [['antar-home','#proj-0'],['montagna-hero','#proj-2'],['joopy-s1','#proj-5'],['alef-hero','#proj-1'],['kapach-hero','#proj-4'],['noy-hero',''],['hitbox-hero','#proj-3']];
   const row = STRIP.map(([f, href]) => {
-    const NAMES = {'antar-home':'AntarTrade','joopy-s1':'Incentive Solutions','kapach-hero':'Kapach Capital','noy-hero':'נוי','hitbox-hero':'היטבוקס'};
+    const NAMES = {'antar-home':'AntarTrade','alef-hero':'א׳ בפיננסים','montagna-hero':'Montagna','joopy-s1':'Incentive Solutions','kapach-hero':'Kapach Capital','noy-hero':'נוי','hitbox-hero':'היטבוקס'};
     const inner = '<img src="assets/strip/' + f + '.webp" alt="' + (NAMES[f] || '') + '" decoding="async">';
     if (!href) return '<a aria-hidden="true" tabindex="-1">' + inner + '</a>';
     return '<a href="' + href + '" aria-label="לפרויקט ' + (NAMES[f] || '') + '"' + (href[0] !== '#' ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
@@ -2469,6 +2479,9 @@ if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches && m
     const el = document.querySelector(a.getAttribute('href'));
     if (!el) return;
     e.preventDefault();
+    /* on a computer the projects sit on a sideways track: turn the project's place on it into a scroll position */
+    const hsW = document.getElementById('work'), hsAll = hsW && hsW.classList.contains('hs') ? [...hsW.querySelectorAll('.proj-section')] : [], hsI = hsAll.indexOf(el);
+    if (hsI > 0){ lenis.scrollTo(hsW.getBoundingClientRect().top + scrollY + (hsW.offsetHeight - innerHeight) * hsI / (hsAll.length - 1), { duration:1.6 }); return; }
     lenis.scrollTo(el, { duration:1.4 });
   });
 }
