@@ -3280,5 +3280,15 @@ function f(){var r=sec.getBoundingClientRect(),H=innerHeight,p=Math.min(.999,Mat
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 L.forEach(function(li,i){li.querySelector('button').onclick=function(){var r=sec.getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)*(i+.5)/N,behavior:'smooth'})}});
 })();</script>
+<style id="mob-hero">
+/* phone hero, 31.12: the whole composition sits higher, the handwritten line belongs to the copy above it, and the badge rides on the covers */
+@media(max-width:900px){
+html.sg .intro.intro{justify-content:flex-start;min-height:0;padding-top:clamp(104px,14.5svh,116px);padding-bottom:78px}
+html[data-f].sg.sg .intro .facts .ai-grad{margin-top:-.17em}
+html.sg .intro .row{margin-top:24px}html.sg .intro .sk-note{margin-top:-2px}
+html.sg .intro .strip{margin-top:-14px!important}
+html.sg .intro .st{bottom:36px}
+}
+</style>
 </body>
 </html>
